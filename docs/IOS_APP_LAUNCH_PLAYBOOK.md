@@ -66,6 +66,7 @@ python3 scripts/validate_content.py
 Confirme especialmente:
 
 - URLs válidas.
+- Fontes em HTTPS, identificadas como `Site oficial` ou `Instagram oficial`, e host revisado na allowlist do validador. A validação estrutural não substitui a confirmação manual de titularidade, ficha, região e data.
 - Texto sem promessas proibidas ou conteúdo explícito desnecessário.
 - Classificação 18+ coerente com o conteúdo.
 - Créditos e licença das imagens.
@@ -142,6 +143,8 @@ Para controlar a tela sem depender de toques frágeis, o app pode ler variáveis
 ```text
 SWING_SKIP_AGE=1
 SWING_TAB=0|1|2|3
+SWING_VENUE=slug-do-local
+SWING_CHECKLIST=1
 ```
 
 O `simctl` recebe essas variáveis via prefixo `SIMCTL_CHILD_`:
@@ -176,13 +179,16 @@ Não basta renomear a extensão. O PNG deve realmente ter as dimensões corretas
 
 ### Conteúdo recomendado
 
-Use entre 3 e 5 imagens que mostrem valor rapidamente:
+Use entre 3 e 6 imagens que mostrem valor rapidamente:
 
-1. Entrada/age gate.
-2. Tela inicial com a proposta principal.
-3. Diretório ou catálogo.
-4. Detalhe de um item importante.
-5. Regras, comunidade ou principal funcionalidade secundária.
+1. Início com a proposta editorial.
+2. Diretório com busca e filtros.
+3. Detalhe de um local com fonte e status.
+4. Guia offline de consentimento e privacidade.
+5. Checklist privado salvo no dispositivo.
+6. Regras do canal informativo.
+
+Capture o age gate para QA, mas não o use para abrir a sequência da loja.
 
 Antes do upload, verifique visualmente:
 
@@ -195,8 +201,8 @@ Antes do upload, verifique visualmente:
 
 ### Problemas encontrados neste projeto
 
-- Um `ScrollView` sem `.frame(maxWidth: .infinity)` fez o hero da home ficar largo demais e cortou texto nas laterais.
-- A tab bar flutuante do iOS mais recente cobriu o final de algumas telas. Foi necessário adicionar espaço inferior com `.safeAreaPadding(.bottom, 96)`.
+- Um `ScrollView` sem `.frame(maxWidth: .infinity)` fez o hero da home ficar largo demais e cortou texto nas laterais; a home agora limita a imagem à largura disponível.
+- A tab bar flutuante do iOS mais recente cobria o final de algumas telas; as telas roláveis incluem espaço inferior. Refaça as capturas antigas depois do build.
 - `NavigationLink` e `navigationTitle` precisam estar dentro de `NavigationStack` em cada aba.
 - O runner inicialmente gerou `1320 x 2868`, que é 6,9", apesar do seletor tentar priorizar outro modelo. O workflow passou a filtrar modelos preferenciais e também normalizar a dimensão final.
 
@@ -270,10 +276,11 @@ O app funciona offline e não exige conta.
 2. Navegue pela tela inicial.
 3. Abra o diretório e use busca e filtros.
 4. Toque em um item para abrir seus detalhes.
-5. Abra Comunidade e leia as regras.
-6. Abra Tecnologia para consultar as soluções para negócios.
+5. Abra Guia, consulte o conteúdo e marque itens do checklist offline.
+6. Use `Limpar marcações` e confirme que o estado local foi removido.
+7. Abra Regras e leia a finalidade do canal informativo externo.
 
-Não há login, compras, anúncios, permissões especiais, conteúdo gerado por usuários ou conteúdo explícito.
+Não há login, compras, anúncios pagos, permissões especiais, perfis, matching ou conteúdo gerado por usuários. A confirmação de idade e o checklist são armazenados apenas no dispositivo. O WhatsApp é um link externo opcional para informações e regras gerais.
 ```
 
 Se houver um fluxo difícil de descobrir, explique-o nas notas. Não use dados de teste ou credenciais que não funcionem.
@@ -336,6 +343,6 @@ Use um navegador conectado à sessão Apple correta. Confirme visualmente o nome
 
 ## 14. Resultado deste Lançamento
 
-O Swing Brasília foi submetido com sucesso à revisão e ficou no estado `Waiting for Review`. O prazo informado pela Apple foi de até 48 horas, sujeito à fila e às regras atuais da App Store.
+O build 1 da versão 1.0 foi rejeitado em 21 de setembro de 2026 nas diretrizes 4.3(b), 1.1.4 e 2.3.6. Antes de reenviar, alinhe a experiência e os metadados à finalidade real do produto, publique a política de privacidade e substitua as fontes de busca por fontes oficiais. No App Store Connect, configure `Frequent` para `Mature or Suggestive Themes` e aplique o override para 18+, conforme solicitado pela Apple.
 
 Para o próximo app, copie este playbook, substitua os dados específicos e mantenha os workflows de release e screenshots como base.

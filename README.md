@@ -1,18 +1,20 @@
 # Swing Brasília — iOS
 
-Guia editorial offline da comunidade liberal de Brasília, para iPhone. O app porta o portal `swingbrasilia.fun` para SwiftUI nativo, sem conta, sem anúncios, sem rede e sem coleta de dados.
+Guia editorial offline de Brasília para adultos. Reúne um diretório local, conteúdos sobre consentimento e privacidade e regras de um canal informativo externo. O app não oferece perfis nem ferramentas para combinar encontros; não exige conta, não exibe anúncios pagos e não coleta dados pessoais.
 
 - Bundle identifier: `br.com.swingbrasilia.fun`
 - App Store Connect ID: `6813728967`
 - Team: `SRN7AW424S`
-- iOS 17+, somente iPhone, 18+ (age gate na primeira abertura)
+- iOS 17+, app para iPhone, classificação 18+ (age gate na primeira abertura)
 
 ## Telas
 
-- **Início** — hero, "Comece no seu ritmo", prévia do guia e ponte B2B.
-- **Explorar** — diretório offline de 25 locais com busca e filtros (casas, motéis, sex shops, iniciantes).
-- **Comunidade** — regras de consentimento e privacidade com aceite consciente antes do WhatsApp.
-- **Tecnologia** — soluções para casas, eventos e negócios +18.
+- **Início** — proposta editorial, atalhos para o guia e prévia do diretório.
+- **Explorar** — diretório offline de 22 locais com busca e filtros (casas, motéis, sex shops, iniciantes).
+- **Guia** — conteúdo offline sobre consentimento, privacidade e consulta aos locais, com checklist opcional privado salvo no aparelho.
+- **Regras** — regras do canal informativo externo, com aceite consciente antes de abrir o WhatsApp.
+
+O conteúdo e o diretório funcionam offline. Links externos para fontes e WhatsApp precisam de conexão e abrem serviços de terceiros.
 
 ## Desenvolvimento (macOS)
 
