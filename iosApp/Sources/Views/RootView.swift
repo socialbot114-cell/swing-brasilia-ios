@@ -13,11 +13,11 @@ struct RootView: View {
             DirectoryView()
                 .tabItem { Label("Explorar", systemImage: "map.fill") }
                 .tag(1)
-            RulesView()
-                .tabItem { Label("Comunidade", systemImage: "bubble.left.and.bubble.right.fill") }
+            GuideView()
+                .tabItem { Label("Guia", systemImage: "book.closed.fill") }
                 .tag(2)
-            BusinessView()
-                .tabItem { Label("Tecnologia", systemImage: "sparkles") }
+            RulesView()
+                .tabItem { Label("Regras", systemImage: "checkmark.shield.fill") }
                 .tag(3)
         }
         .tint(SwingTheme.Palette.brand)

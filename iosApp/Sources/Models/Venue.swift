@@ -19,6 +19,12 @@ struct VenueCoordinate: Codable, Hashable {
 }
 
 struct Venue: Identifiable, Codable, Hashable {
+    private static let searchHosts: Set<String> = [
+        "google.com", "www.google.com", "google.com.br", "www.google.com.br",
+        "bing.com", "www.bing.com", "duckduckgo.com", "www.duckduckgo.com",
+        "search.yahoo.com"
+    ]
+
     let slug: String
     let name: String
     let region: String
@@ -37,16 +43,37 @@ struct Venue: Identifiable, Codable, Hashable {
     let editorialSignals: [String]
     let notes: [String]
     let featured: Bool
-    let isSponsored: Bool
-    let sponsorLabel: String?
 
     var id: String { slug }
+
+    var usesSearchResultAsSource: Bool {
+        guard let source = URLComponents(string: sourceUrl) else { return false }
+        guard let host = source.host?.lowercased(), Self.searchHosts.contains(host) else { return false }
+        return source.path == "/search" || source.path == "/"
+    }
+
+    var sourceStatusText: String {
+        if usesSearchResultAsSource {
+            return "Busca pública · não verificada"
+        }
+        if editorialSignals.contains(where: { $0.localizedCaseInsensitiveContains("não verificado") }) {
+            return "Registro não verificado"
+        }
+        return "Fonte oficial consultada"
+    }
+
+    var sourceActionTitle: String {
+        if usesSearchResultAsSource {
+            return "Abrir pesquisa pública ↗"
+        }
+        return sourceLabel == "Instagram oficial" ? "Abrir perfil oficial ↗" : "Abrir site oficial ↗"
+    }
 
     enum CodingKeys: String, CodingKey {
         case slug, name, region, area, category, summary, coordinates
         case logo, theme, status, updatedAt, sourceLabel, sourceUrl
         case newcomerFriendly, gallery, editorialSignals, notes
-        case featured, isSponsored, sponsorLabel
+        case featured
     }
 
     init(from decoder: Decoder) throws {
@@ -69,7 +96,5 @@ struct Venue: Identifiable, Codable, Hashable {
         editorialSignals = try container.decode([String].self, forKey: .editorialSignals)
         notes = try container.decode([String].self, forKey: .notes)
         featured = try container.decodeIfPresent(Bool.self, forKey: .featured) ?? false
-        isSponsored = try container.decodeIfPresent(Bool.self, forKey: .isSponsored) ?? false
-        sponsorLabel = try container.decodeIfPresent(String.self, forKey: .sponsorLabel)
     }
 }

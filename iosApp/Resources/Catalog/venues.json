@@ -2,37 +2,6 @@
   "version": 1,
   "venues": [
     {
-      "slug": "zeus-night-club",
-      "name": "Zeus Night Club",
-      "region": "Águas Claras",
-      "area": "Brasília, DF",
-      "category": "Casa liberal",
-      "summary": "Registro editorial de uma casa adulta na região de Águas Claras. Consulte os canais públicos antes de visitar.",
-      "coordinates": {
-        "latitude": -15.8398,
-        "longitude": -48.0281
-      },
-      "logo": "zeus-logo.png",
-      "theme": "red",
-      "status": "Informação pública",
-      "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Zeus+Night+Club+Bras%C3%ADlia",
-      "newcomerFriendly": true,
-      "gallery": [
-        "night-atmosphere.jpg",
-        "architecture-shadow.jpg"
-      ],
-      "editorialSignals": [
-        "Perfil para iniciantes",
-        "Informação pública"
-      ],
-      "notes": [
-        "Localização exibida por região, ainda não confirmada pela casa.",
-        "Programação, valores e regras devem ser consultados no canal oficial."
-      ]
-    },
-    {
       "slug": "fun-haus-club",
       "name": "Fun Haus Club",
       "region": "SAAN",
@@ -47,8 +16,8 @@
       "theme": "ivory",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Fun+Haus+Club+Bras%C3%ADlia",
+      "sourceLabel": "Site oficial",
+      "sourceUrl": "https://funhaus.com.br/",
       "newcomerFriendly": true,
       "featured": true,
       "gallery": [
@@ -61,8 +30,6 @@
         "Destaque editorial",
         "Informação pública"
       ],
-      "isSponsored": true,
-      "sponsorLabel": "Anúncio · parceiro em evidência",
       "notes": [
         "O marcador representa a região informada, não a entrada exata.",
         "Não publicamos valores ou regras sem confirmação atualizada."
@@ -82,8 +49,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Via Sul Motel Boutique Ceilândia DF",
+      "sourceLabel": "Site oficial",
+      "sourceUrl": "https://www.viasulmotel.com.br/",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -112,8 +79,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=A2 Suítes Candangolândia DF",
+      "sourceLabel": "Site oficial",
+      "sourceUrl": "https://www.a2suites.com.br/index",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -142,8 +109,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Colorado motel Sobradinho DF",
+      "sourceLabel": "Site oficial",
+      "sourceUrl": "https://www.motelcolorado.com.br/",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -172,8 +139,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Drops Motel Brasília",
+      "sourceLabel": "Site oficial",
+      "sourceUrl": "https://www.dropsbrasilia.com.br/",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -202,8 +169,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Bliss Motel Brasília",
+      "sourceLabel": "Site oficial",
+      "sourceUrl": "https://www.blissmoteldf.com.br/",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -232,8 +199,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=O Motel Núcleo Bandeirante Brasília",
+      "sourceLabel": "Site oficial",
+      "sourceUrl": "https://omotel.com.br/",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -262,8 +229,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Inside Suítes I Motel Taguatinga",
+      "sourceLabel": "Site oficial",
+      "sourceUrl": "https://insidesuites.com.br/",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -292,8 +259,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Flamingo Motel Brasília Colorado",
+      "sourceLabel": "Site oficial",
+      "sourceUrl": "https://motelflamingodf.com.br/",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -322,8 +289,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Fantasy Motel SIA Brasília",
+      "sourceLabel": "Site oficial",
+      "sourceUrl": "https://fantasydf.com.br/como-chegar/",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -352,8 +319,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Park Way motel Brasília",
+      "sourceLabel": "Site oficial",
+      "sourceUrl": "https://www.motelparkway.com.br/suites",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -382,8 +349,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Erotika Sex Shop Asa Sul Brasília",
+      "sourceLabel": "Site oficial",
+      "sourceUrl": "https://www.erotikasexshop.com.br/",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -412,8 +379,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Sex Shop Amor de Luxo Asa Sul Brasília",
+      "sourceLabel": "Site oficial",
+      "sourceUrl": "https://amordeluxo.com.br/",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -442,8 +409,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Magia do Amor Sex Shop Asa Norte Brasília",
+      "sourceLabel": "Site oficial",
+      "sourceUrl": "https://www.magiadoamor.com.br/",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -472,8 +439,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Sex Shop Amor de Luxo Asa Norte Brasília",
+      "sourceLabel": "Site oficial",
+      "sourceUrl": "https://amordeluxo.com.br/",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -502,8 +469,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Sex Shop Amor de Luxo SIA Brasília",
+      "sourceLabel": "Site oficial",
+      "sourceUrl": "https://amordeluxo.com.br/",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -532,8 +499,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Sex Shop Saliência Asa Norte Brasília",
+      "sourceLabel": "Instagram oficial",
+      "sourceUrl": "https://www.instagram.com/saliencia.brasilia/",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -562,8 +529,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Sex Shop Saliência CONIC Brasília",
+      "sourceLabel": "Instagram oficial",
+      "sourceUrl": "https://www.instagram.com/saliencia.brasilia/",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -592,8 +559,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Erotika Sex Shop Asa Norte Brasília",
+      "sourceLabel": "Site oficial",
+      "sourceUrl": "https://www.erotikasexshop.com.br/",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -622,8 +589,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Erotika Sex Shop Sudoeste Brasília",
+      "sourceLabel": "Site oficial",
+      "sourceUrl": "https://www.erotikasexshop.com.br/",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -652,38 +619,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Ideia Sexy Sex Shop Asa Norte Brasília",
-      "newcomerFriendly": false,
-      "gallery": [
-        "night-atmosphere.jpg",
-        "architecture-detail.jpg"
-      ],
-      "editorialSignals": [
-        "Registro público",
-        "Não verificado"
-      ],
-      "notes": [
-        "Registro reunido a partir de referências públicas e sujeito a atualização.",
-        "Endereço, funcionamento, valores e regras devem ser confirmados diretamente."
-      ]
-    },
-    {
-      "slug": "eros-shop",
-      "name": "Eros Shop",
-      "region": "Brasília",
-      "area": "Brasília, DF",
-      "category": "Sex shop e boutique",
-      "summary": "Registro público de uma loja de produtos adultos na região de Brasília. Confirme informações diretamente com o estabelecimento.",
-      "coordinates": {
-        "latitude": -15.79,
-        "longitude": -47.89
-      },
-      "theme": "red",
-      "status": "Informação pública",
-      "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Eros Shop Brasília",
+      "sourceLabel": "Instagram oficial",
+      "sourceUrl": "https://www.instagram.com/ideiasexy/",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",
@@ -712,38 +649,8 @@
       "theme": "red",
       "status": "Informação pública",
       "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Afrodith sex shop Brasília",
-      "newcomerFriendly": false,
-      "gallery": [
-        "night-atmosphere.jpg",
-        "architecture-detail.jpg"
-      ],
-      "editorialSignals": [
-        "Registro público",
-        "Não verificado"
-      ],
-      "notes": [
-        "Registro reunido a partir de referências públicas e sujeito a atualização.",
-        "Endereço, funcionamento, valores e regras devem ser confirmados diretamente."
-      ]
-    },
-    {
-      "slug": "loulyta-boutique-sensual",
-      "name": "Loulyta Boutique Sensual",
-      "region": "Brasília",
-      "area": "Brasília, DF",
-      "category": "Sex shop e boutique",
-      "summary": "Registro público de uma loja de produtos adultos na região de Brasília. Confirme informações diretamente com o estabelecimento.",
-      "coordinates": {
-        "latitude": -15.79,
-        "longitude": -47.89
-      },
-      "theme": "red",
-      "status": "Informação pública",
-      "updatedAt": "11 de setembro de 2026",
-      "sourceLabel": "Pesquisa pública",
-      "sourceUrl": "https://www.google.com/search?q=Loulyta Boutique Sensual Brasília",
+      "sourceLabel": "Site oficial",
+      "sourceUrl": "https://afrodithsexshop.com.br/",
       "newcomerFriendly": false,
       "gallery": [
         "night-atmosphere.jpg",

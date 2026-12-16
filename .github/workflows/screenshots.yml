@@ -77,11 +77,14 @@ jobs:
             sleep 3
             xcrun simctl io "$UDID" screenshot "$RUNNER_TEMP/screenshots/$name.png"
           }
-          shoot "01-age-gate"
-          shoot "02-home" SIMCTL_CHILD_SWING_SKIP_AGE=1 SIMCTL_CHILD_SWING_TAB=0
-          shoot "03-explorar" SIMCTL_CHILD_SWING_SKIP_AGE=1 SIMCTL_CHILD_SWING_TAB=1
-          shoot "04-comunidade" SIMCTL_CHILD_SWING_SKIP_AGE=1 SIMCTL_CHILD_SWING_TAB=2
-          shoot "05-tecnologia" SIMCTL_CHILD_SWING_SKIP_AGE=1 SIMCTL_CHILD_SWING_TAB=3
+          # Keep the age gate for QA, but lead the App Store set with real app screens.
+          shoot "qa-age-gate"
+          shoot "01-home" SIMCTL_CHILD_SWING_SKIP_AGE=1 SIMCTL_CHILD_SWING_TAB=0
+          shoot "02-explorar" SIMCTL_CHILD_SWING_SKIP_AGE=1 SIMCTL_CHILD_SWING_TAB=1
+          shoot "03-ficha" SIMCTL_CHILD_SWING_SKIP_AGE=1 SIMCTL_CHILD_SWING_TAB=1 SIMCTL_CHILD_SWING_VENUE=fun-haus-club
+          shoot "04-guia" SIMCTL_CHILD_SWING_SKIP_AGE=1 SIMCTL_CHILD_SWING_TAB=2
+          shoot "05-checklist" SIMCTL_CHILD_SWING_SKIP_AGE=1 SIMCTL_CHILD_SWING_TAB=2 SIMCTL_CHILD_SWING_CHECKLIST=1
+          shoot "06-regras" SIMCTL_CHILD_SWING_SKIP_AGE=1 SIMCTL_CHILD_SWING_TAB=3
           # The hosted runner currently has no 6.5-inch simulator. Convert to Apple's
           # exact iPhone XS Max/11 Pro Max screenshot dimensions for App Store Connect.
           for image in "$RUNNER_TEMP"/screenshots/*.png; do

@@ -23,7 +23,32 @@ REQUIRED_FIELDS = {
     "theme", "status", "updatedAt", "sourceLabel", "sourceUrl",
     "newcomerFriendly", "gallery", "editorialSignals", "notes",
 }
-OPTIONAL_FIELDS = {"logo", "featured", "isSponsored", "sponsorLabel"}
+OPTIONAL_FIELDS = {"logo", "featured"}
+OFFICIAL_SOURCE_LABELS = {"Site oficial", "Instagram oficial"}
+INSTAGRAM_HOSTS = {"instagram.com", "www.instagram.com"}
+APPROVED_SOURCE_HOSTS = {
+    "afrodithsexshop.com.br",
+    "amordeluxo.com.br",
+    "fantasydf.com.br",
+    "funhaus.com.br",
+    "insidesuites.com.br",
+    "motelflamingodf.com.br",
+    "omotel.com.br",
+    "www.a2suites.com.br",
+    "www.blissmoteldf.com.br",
+    "www.dropsbrasilia.com.br",
+    "www.erotikasexshop.com.br",
+    "www.instagram.com",
+    "www.magiadoamor.com.br",
+    "www.motelcolorado.com.br",
+    "www.motelparkway.com.br",
+    "www.viasulmotel.com.br",
+}
+SEARCH_HOSTS = {
+    "google.com", "www.google.com", "google.com.br", "www.google.com.br",
+    "bing.com", "www.bing.com", "duckduckgo.com", "www.duckduckgo.com",
+    "search.yahoo.com",
+}
 
 
 def require(condition, message):
@@ -47,7 +72,7 @@ def load_catalog():
     return data["venues"]
 
 
-def validate_venue(venue, index, image_files):
+def validate_venue(venue, index, image_files, source_errors):
     label = f"venues[{index}]"
     require(isinstance(venue, dict), f"{label} deve ser um objeto")
     missing = REQUIRED_FIELDS - venue.keys()
@@ -58,8 +83,17 @@ def validate_venue(venue, index, image_files):
     for field in ("slug", "name", "region", "area", "summary", "status", "updatedAt", "sourceLabel", "sourceUrl"):
         require_text(venue[field], f"{label}.{field}")
     parsed_source = urlparse(venue["sourceUrl"])
-    require(parsed_source.scheme in {"http", "https"} and parsed_source.netloc, f"{label}.sourceUrl inválida")
-    require(not (parsed_source.netloc == "www.google.com" and parsed_source.path == "/search"), f"{label}.sourceUrl deve ser uma fonte oficial, não uma busca do Google")
+    require(parsed_source.scheme == "https" and parsed_source.hostname, f"{label}.sourceUrl deve usar HTTPS")
+    source_host = parsed_source.hostname.lower()
+    require(venue["sourceLabel"] in OFFICIAL_SOURCE_LABELS, f"{label}.sourceLabel deve identificar um site ou perfil oficial")
+    if source_host in SEARCH_HOSTS:
+        source_errors.append(f"{label} ({venue['name']}): URL de mecanismo de busca {venue['sourceUrl']}")
+    elif source_host not in APPROVED_SOURCE_HOSTS:
+        source_errors.append(f"{label} ({venue['name']}): host não revisado {source_host}")
+    if venue["sourceLabel"] == "Instagram oficial":
+        require(source_host in INSTAGRAM_HOSTS, f"{label}: Instagram oficial deve apontar para instagram.com")
+    else:
+        require(source_host not in INSTAGRAM_HOSTS, f"{label}: perfil de rede social deve usar o rótulo Instagram oficial")
 
     require(SLUG_PATTERN.fullmatch(venue["slug"]), f"{label}.slug deve ser um slug ASCII")
     require(venue["category"] in CATEGORIES, f"{label}.category inválida: {venue['category']!r}")
@@ -81,10 +115,6 @@ def validate_venue(venue, index, image_files):
     for filename in referenced:
         require(Path(filename).name == filename, f"{label} referencia caminho inválido: {filename!r}")
         require(filename in image_files, f"{label} referencia imagem inexistente: {filename}")
-
-    if venue.get("isSponsored"):
-        require(venue.get("sponsorLabel"), f"{label}: patrocinado sem sponsorLabel")
-
 
 def validate_images():
     require(IMAGES_PATH.is_dir(), f"Diretório de imagens ausente: {IMAGES_PATH}")
@@ -130,18 +160,24 @@ def main():
 
     seen_slugs = set()
     seen_names = set()
+    source_errors = []
     for index, venue in enumerate(venues):
-        validate_venue(venue, index, image_files)
+        validate_venue(venue, index, image_files, source_errors)
         require(venue["slug"] not in seen_slugs, f"Slug duplicado: {venue['slug']}")
         require(venue["name"].casefold() not in seen_names, f"Nome duplicado: {venue['name']}")
         seen_slugs.add(venue["slug"])
         seen_names.add(venue["name"].casefold())
 
+    require(
+        not source_errors,
+        "sourceUrl deve apontar para um host oficial previamente revisado:\n- "
+        + "\n- ".join(source_errors),
+    )
+
     houses = sum(1 for v in venues if v["category"] == "Casa liberal")
     motels = sum(1 for v in venues if v["category"] == "Motel e suíte")
     shops = sum(1 for v in venues if v["category"] == "Sex shop e boutique")
-    sponsored = sum(1 for v in venues if v.get("isSponsored"))
-    print(f"Conteúdo válido: {len(venues)} locais ({houses} casas, {motels} motéis, {shops} sex shops), {sponsored} patrocinado(s), {len(image_files)} imagens")
+    print(f"Conteúdo válido: {len(venues)} locais ({houses} casas, {motels} motéis, {shops} sex shops), {len(image_files)} imagens")
     print("Todos os checks passaram.")
 
 

@@ -32,7 +32,7 @@ final class VenueCatalog: ObservableObject {
     }
 
     var featuredVenue: Venue? {
-        venues.first { $0.isSponsored } ?? venues.first { $0.featured }
+        venues.first { $0.featured }
     }
 
     func filtered(query: String, filter: VenueFilter) -> [Venue] {
@@ -55,10 +55,7 @@ final class VenueCatalog: ObservableObject {
                 return venue.newcomerFriendly
             }
         }
-        return matched.sorted {
-            if $0.isSponsored != $1.isSponsored { return $0.isSponsored }
-            return $0.name < $1.name
-        }
+        return matched.sorted { $0.name < $1.name }
     }
 
     static func loadBundled() -> [Venue] {

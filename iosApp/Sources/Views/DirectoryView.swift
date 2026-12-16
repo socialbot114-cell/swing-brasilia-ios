@@ -5,24 +5,23 @@ struct DirectoryView: View {
 
     @State private var query = ""
     @State private var filter: VenueFilter = .all
+    @State private var path: [Venue] = []
 
     private var results: [Venue] {
         catalog.filtered(query: query, filter: filter)
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             VStack(spacing: 0) {
                 notice
                 searchBar
                 chips
                 ScrollView {
                     LazyVStack(spacing: 12) {
-                        ForEach(Array(results.enumerated()), id: \.element.id) { index, venue in
-                            NavigationLink {
-                                VenueDetailView(venue: venue)
-                            } label: {
-                                VenueRow(venue: venue, index: index + 1)
+                        ForEach(results) { venue in
+                            NavigationLink(value: venue) {
+                                VenueRow(venue: venue)
                             }
                             .buttonStyle(.plain)
                         }
@@ -43,8 +42,20 @@ struct DirectoryView: View {
                 .safeAreaPadding(.bottom, 96)
             }
             .background(SwingTheme.Palette.background)
-            .navigationTitle("Explore Brasília")
+            .navigationTitle("Explorar Brasília")
             .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(for: Venue.self) { venue in
+                VenueDetailView(venue: venue)
+            }
+#if DEBUG
+            .onAppear {
+                if let slug = ProcessInfo.processInfo.environment["SWING_VENUE"],
+                   let venue = catalog.venue(slug: slug),
+                   path.isEmpty {
+                    path = [venue]
+                }
+            }
+#endif
         }
     }
 
@@ -53,9 +64,10 @@ struct DirectoryView: View {
             Circle()
                 .fill(SwingTheme.Palette.champagne)
                 .frame(width: 8, height: 8)
-            Text("Diretório editorial, não um ranking. Confirme endereço, agenda, valores e regras diretamente com cada estabelecimento.")
+            Text("Guia editorial, sem avaliações ou combinações entre pessoas. Confirme endereço, horários, valores e regras diretamente com cada estabelecimento.")
                 .font(.caption)
                 .foregroundStyle(SwingTheme.Palette.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -103,6 +115,8 @@ struct DirectoryView: View {
                             Capsule().stroke(SwingTheme.Palette.brand, lineWidth: filter == option ? 0 : 1.2)
                         )
                     }
+                    .accessibilityLabel("\(option.rawValue), \(count) locais")
+                    .accessibilityValue(filter == option ? "Selecionado" : "Não selecionado")
                 }
             }
             .padding(.horizontal, 16)
@@ -117,7 +131,6 @@ struct DirectoryView: View {
 
 struct VenueRow: View {
     let venue: Venue
-    let index: Int
 
     var body: some View {
         HStack(spacing: 14) {
@@ -129,6 +142,7 @@ struct VenueRow: View {
                         .resizable()
                         .scaledToFit()
                         .padding(10)
+                        .accessibilityHidden(true)
                 } else {
                     Text(venue.region.prefix(2).uppercased())
                         .font(.caption.weight(.black))
@@ -139,9 +153,9 @@ struct VenueRow: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
-                    Text(venue.isSponsored ? "Anúncio patrocinado" : venue.status)
+                    Text(venue.sourceStatusText)
                         .font(.caption2.weight(.bold))
-                        .foregroundStyle(venue.isSponsored ? SwingTheme.Palette.champagne : SwingTheme.Palette.textSecondary)
+                        .foregroundStyle(SwingTheme.Palette.textSecondary)
                     Text("·")
                         .foregroundStyle(SwingTheme.Palette.textSecondary)
                     Text(venue.category.rawValue)
@@ -154,7 +168,7 @@ struct VenueRow: View {
                 Text(venue.summary)
                     .font(.caption)
                     .foregroundStyle(SwingTheme.Palette.textSecondary)
-                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text("\(venue.region) · DF")
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(SwingTheme.Palette.brand)
@@ -166,5 +180,7 @@ struct VenueRow: View {
         }
         .padding(14)
         .swingCard()
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Abre a ficha editorial e a fonte do local")
     }
 }

@@ -9,9 +9,5 @@ enum AppConfig {
         string: "https://chat.whatsapp.com/HoYsLzEkoOCD3rlXlodYRO?s=cl&p=a&mlu=4&ilr=4"
     )!
 
-    static let businessWhatsAppURL = URL(
-        string: "https://chat.whatsapp.com/HoYsLzEkoOCD3rlXlodYRO?s=cl&p=a&mlu=4&ilr=4"
-    )!
-
     static let exitURL = URL(string: "https://www.google.com")!
 }

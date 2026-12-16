@@ -7,12 +7,13 @@ struct RulesView: View {
     @State private var acceptedRules = false
 
     private let rules = [
+        "O grupo é informativo e moderado; não é uma ferramenta para apresentar pessoas ou formar pares.",
+        "Não ofereça nem solicite companhia remunerada, pagamentos ou presentes em troca de companhia.",
         "Consentimento é obrigatório e pode ser retirado a qualquer momento.",
-        "Entrar no grupo não significa interesse ou disponibilidade para encontros.",
         "Nunca compartilhe imagens, contatos ou conversas sem autorização.",
         "Não toleramos assédio, abordagem insistente, discurso de ódio ou exposição.",
         "Qualquer referência sexualizada a menores é proibida e será denunciada.",
-        "Divulgação comercial só acontece com autorização da moderação."
+        "Não publique ofertas comerciais ou anúncios de companhia neste canal."
     ]
 
     var body: some View {
@@ -27,20 +28,21 @@ struct RulesView: View {
             }
             .safeAreaPadding(.bottom, 96)
             .background(SwingTheme.Palette.background)
-            .navigationTitle("Comunidade")
+            .navigationTitle("Regras")
             .navigationBarTitleDisplayMode(.inline)
         }
     }
 
     private var hero: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Eyebrow(text: "Antes de entrar")
-            Text("Liberdade começa com respeito.")
+            Eyebrow(text: "Regras da comunidade")
+            Text("Informação e respeito vêm primeiro.")
                 .font(.title2.weight(.bold).leading(.tight))
                 .foregroundStyle(SwingTheme.Palette.textPrimary)
-            Text("Esta é uma comunidade para adultos que valorizam conversa, discrição e consentimento. Leia com calma antes de decidir.")
+            Text("O grupo externo ao app é destinado a informações gerais e regras. Não é um serviço de encontros, não apresenta pessoas e não oferece companhia remunerada.")
                 .font(.subheadline)
                 .foregroundStyle(SwingTheme.Palette.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -51,7 +53,7 @@ struct RulesView: View {
                 HStack(alignment: .top, spacing: 12) {
                     Text(String(format: "%02d", index + 1))
                         .font(.caption.weight(.bold))
-                        .foregroundStyle(SwingTheme.Palette.champagne)
+                        .foregroundStyle(SwingTheme.Palette.brand)
                     Text(rule)
                         .font(.subheadline)
                         .foregroundStyle(SwingTheme.Palette.textPrimary)
@@ -65,13 +67,14 @@ struct RulesView: View {
 
     private var acceptCard: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Eyebrow(text: "Entrada consciente")
-            Text("Você está no controle.")
+            Eyebrow(text: "Canal informativo externo")
+            Text("Você decide se quer abrir o WhatsApp.")
                 .font(.headline)
                 .foregroundStyle(SwingTheme.Palette.textPrimary)
-            Text("O grupo é moderado. Se algo ultrapassar seus limites, você pode sair, bloquear e denunciar. A sua privacidade e a de todas as pessoas vêm primeiro.")
+            Text("A participação no grupo é opcional. O app não cria perfis nem combina encontros; o link abre um serviço de terceiros sujeito às regras do WhatsApp.")
                 .font(.subheadline)
                 .foregroundStyle(SwingTheme.Palette.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
 
             Toggle(isOn: $confirmedAge) {
                 Text("Confirmo que tenho 18 anos ou mais.")
@@ -90,13 +93,13 @@ struct RulesView: View {
             Button {
                 openURL(AppConfig.communityWhatsAppURL)
             } label: {
-                Label("Entrar no WhatsApp", systemImage: "arrow.up.right")
+                Label("Abrir grupo informativo", systemImage: "arrow.up.right")
             }
             .buttonStyle(PrimaryButtonStyle())
             .disabled(!(confirmedAge && acceptedRules))
             .opacity(confirmedAge && acceptedRules ? 1 : 0.45)
 
-            Text("O WhatsApp é liberado somente após a confirmação de maioridade e a leitura das regras.")
+            Text("O WhatsApp só é aberto após confirmar 18 anos e aceitar as regras.")
                 .font(.caption2)
                 .foregroundStyle(SwingTheme.Palette.textSecondary)
         }

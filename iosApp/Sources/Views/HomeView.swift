@@ -4,10 +4,10 @@ struct HomeView: View {
     @EnvironmentObject private var catalog: VenueCatalog
 
     private let starters = [
-        "Somos iniciantes",
-        "Quero entender as regras",
-        "Quero conhecer os lugares",
-        "Quero conversar com a comunidade"
+        "Quero começar pelo guia",
+        "Quero entender consentimento",
+        "Quero consultar os locais",
+        "Quero ler as regras"
     ]
 
     var body: some View {
@@ -17,7 +17,6 @@ struct HomeView: View {
                     hero
                     intro
                     guidePreview
-                    businessBridge
                 }
                 .frame(maxWidth: .infinity)
             }
@@ -31,54 +30,62 @@ struct HomeView: View {
     }
 
     private var hero: some View {
-        ZStack(alignment: .bottomLeading) {
-            SwingImage.view("hero.png")
-                .resizable()
-                .scaledToFill()
-                .frame(maxWidth: .infinity)
-                .frame(height: 560)
-                .clipped()
-            LinearGradient(
-                colors: [.clear, SwingTheme.Palette.overlay],
-                startPoint: .center, endPoint: .bottom
-            )
-            VStack(alignment: .leading, spacing: 14) {
-                Eyebrow(text: "Comunidade liberal · Brasília")
-                Text("Brasília além do convencional.")
-                    .font(.system(size: 32, weight: .bold, design: .serif))
-                    .foregroundStyle(.white)
-                Text("Informação, experiências e conexões com respeito e discrição.")
-                    .font(.subheadline)
-                    .foregroundStyle(.white.opacity(0.9))
-                NavigationLink {
-                    DirectoryView()
-                } label: {
-                    Text("Descobrir")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(SwingTheme.Palette.brand)
-                        .padding(.vertical, 13)
-                        .padding(.horizontal, 28)
-                        .background(SwingTheme.Palette.background)
-                        .clipShape(Capsule())
-                }
-                NavigationLink {
-                    RulesView()
-                } label: {
-                    Text("Entrar na comunidade ↗")
-                        .font(.subheadline.weight(.medium))
+        GeometryReader { geometry in
+            ZStack(alignment: .bottomLeading) {
+                SwingImage.view("hero.png")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: geometry.size.width, height: 560)
+                    .clipped()
+                    .accessibilityHidden(true)
+                LinearGradient(
+                    colors: [.clear, SwingTheme.Palette.overlay],
+                    startPoint: .center, endPoint: .bottom
+                )
+                VStack(alignment: .leading, spacing: 14) {
+                    Eyebrow(text: "Guia editorial · Brasília")
                         .foregroundStyle(.white)
+                    Text("Um guia local, para decidir com calma.")
+                        .font(.system(.largeTitle, design: .serif, weight: .bold))
+                        .foregroundStyle(.white)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text("Informação sobre espaços, consentimento e privacidade em Brasília.")
+                        .font(.subheadline)
+                        .foregroundStyle(.white.opacity(0.9))
+                        .fixedSize(horizontal: false, vertical: true)
+                    NavigationLink {
+                        DirectoryView()
+                    } label: {
+                        Text("Explorar locais")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(SwingTheme.Palette.brand)
+                            .padding(.vertical, 13)
+                            .padding(.horizontal, 24)
+                            .background(SwingTheme.Palette.background)
+                            .clipShape(Capsule())
+                    }
+                    NavigationLink {
+                        GuideView()
+                    } label: {
+                        Text("Ler o guia de consentimento ↗")
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(.white)
+                    }
                 }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 24)
             }
-            .padding(20)
+            .frame(width: geometry.size.width, height: 560)
         }
-        .frame(maxWidth: .infinity)
+        .frame(height: 560)
         .overlay(alignment: .topTrailing) {
             Text("18+")
                 .font(.caption.weight(.black))
                 .foregroundStyle(SwingTheme.Palette.brand)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 5)
-                .background(SwingTheme.Palette.champagne)
+                .background(SwingTheme.Palette.background)
+                .overlay(Capsule().stroke(SwingTheme.Palette.champagne, lineWidth: 1))
                 .clipShape(Capsule())
                 .padding(16)
         }
@@ -86,11 +93,11 @@ struct HomeView: View {
 
     private var intro: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Eyebrow(text: "Comece no seu ritmo")
-            Text("Curiosidade é um bom começo.")
+            Eyebrow(text: "Informação para adultos")
+            Text("Conheça o guia antes de decidir.")
                 .font(.title2.weight(.bold).leading(.tight))
                 .foregroundStyle(SwingTheme.Palette.textPrimary)
-            Text("Não existe uma forma única de viver novas experiências. Existe a forma que respeita você, seu relacionamento e seus limites.")
+            Text("Consulte informações locais e conteúdos sobre consentimento e privacidade. O app não oferece perfis nem ferramentas para combinar encontros.")
                 .font(.subheadline)
                 .foregroundStyle(SwingTheme.Palette.textSecondary)
             VStack(spacing: 10) {
@@ -98,14 +105,16 @@ struct HomeView: View {
                     NavigationLink {
                         if index == 2 {
                             DirectoryView()
-                        } else {
+                        } else if index == 3 {
                             RulesView()
+                        } else {
+                            GuideView()
                         }
                     } label: {
                         HStack {
                             Text("0\(index + 1)")
                                 .font(.caption.weight(.bold))
-                                .foregroundStyle(SwingTheme.Palette.champagne)
+                                .foregroundStyle(SwingTheme.Palette.brand)
                             Text(item)
                                 .font(.subheadline.weight(.medium))
                                 .foregroundStyle(SwingTheme.Palette.textPrimary)
@@ -125,15 +134,15 @@ struct HomeView: View {
 
     private var guidePreview: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Eyebrow(text: "Guia local")
-            Text("Encontre seu próximo lugar.")
+            Eyebrow(text: "Diretório local")
+            Text("Locais com informação e contexto.")
                 .font(.title2.weight(.bold).leading(.tight))
                 .foregroundStyle(SwingTheme.Palette.textPrimary)
             if let featured = catalog.featuredVenue {
                 NavigationLink {
                     VenueDetailView(venue: featured)
                 } label: {
-                    VenueCard(venue: featured, index: 1)
+                    VenueCard(venue: featured)
                 }
                 .buttonStyle(.plain)
             }
@@ -149,44 +158,10 @@ struct HomeView: View {
         }
         .padding(.horizontal, 20)
     }
-
-    private var businessBridge: some View {
-        ZStack(alignment: .bottomLeading) {
-            SwingImage.view("architecture-detail.jpg")
-                .resizable()
-                .scaledToFill()
-                .frame(maxWidth: .infinity)
-                .frame(height: 340)
-                .clipped()
-            LinearGradient(
-                colors: [.clear, SwingTheme.Palette.overlay],
-                startPoint: .center, endPoint: .bottom
-            )
-            VStack(alignment: .leading, spacing: 12) {
-                Eyebrow(text: "Para casas, eventos e negócios +18")
-                Text("O guia conecta pessoas. A tecnologia organiza a operação.")
-                    .font(.title3.weight(.bold).leading(.tight))
-                    .foregroundStyle(.white)
-                NavigationLink {
-                    BusinessView()
-                } label: {
-                    Text("Conhecer soluções ↗")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(SwingTheme.Palette.brand)
-                        .padding(.vertical, 12)
-                        .padding(.horizontal, 22)
-                        .background(SwingTheme.Palette.background)
-                        .clipShape(Capsule())
-                }
-            }
-            .padding(24)
-        }
-    }
 }
 
 struct VenueCard: View {
     let venue: Venue
-    let index: Int
 
     var body: some View {
         HStack(spacing: 14) {
@@ -196,6 +171,7 @@ struct VenueCard: View {
                     .scaledToFit()
                     .frame(width: 64, height: 64)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .accessibilityHidden(true)
             } else {
                 RoundedRectangle(cornerRadius: 12)
                     .fill(SwingTheme.Palette.surfaceMuted)
@@ -209,7 +185,7 @@ struct VenueCard: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(venue.category.rawValue.uppercased())
                     .font(.caption2.weight(.bold))
-                    .foregroundStyle(SwingTheme.Palette.champagne)
+                    .foregroundStyle(SwingTheme.Palette.brand)
                 Text(venue.name)
                     .font(.headline)
                     .foregroundStyle(SwingTheme.Palette.textPrimary)
@@ -224,5 +200,7 @@ struct VenueCard: View {
         }
         .padding(14)
         .swingCard()
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Abre a ficha editorial do local")
     }
 }

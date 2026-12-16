@@ -15,8 +15,7 @@ final class VenueCatalogTests: XCTestCase {
         if venues.isEmpty {
             throw XCTSkip("Catálogo empacotado indisponível neste contexto de teste")
         }
-        XCTAssertEqual(venues.count, 25)
-        XCTAssertTrue(venues.contains { $0.slug == "zeus-night-club" })
+        XCTAssertEqual(venues.count, 22)
         XCTAssertTrue(venues.contains { $0.slug == "fun-haus-club" })
     }
 
@@ -26,23 +25,35 @@ final class VenueCatalogTests: XCTestCase {
     }
 
     func testFilterByCategory() {
-        XCTAssertEqual(catalog.filtered(query: "", filter: .houses).map(\.slug), ["fun-haus-club", "zeus-night-club"])
-        XCTAssertEqual(catalog.filtered(query: "", filter: .motels).map(\.slug), ["colorado"])
+        XCTAssertEqual(catalog.filtered(query: "", filter: .houses).map(\.slug), ["fun-haus-club"])
+        XCTAssertEqual(catalog.filtered(query: "", filter: .motels).map(\.slug), ["colorado", "via-sul-motel-boutique"])
         XCTAssertEqual(catalog.filtered(query: "", filter: .shops).map(\.slug), ["erotika-asa-sul"])
-        XCTAssertEqual(catalog.filtered(query: "", filter: .newcomers).map(\.slug), ["fun-haus-club", "zeus-night-club"])
+        XCTAssertEqual(catalog.filtered(query: "", filter: .newcomers).map(\.slug), ["fun-haus-club"])
     }
 
     func testFilterByQueryIsCaseInsensitive() {
-        XCTAssertEqual(catalog.filtered(query: "ZEUS", filter: .all).map(\.slug), ["zeus-night-club"])
+        XCTAssertEqual(catalog.filtered(query: "VIA SUL", filter: .all).map(\.slug), ["via-sul-motel-boutique"])
         XCTAssertEqual(catalog.filtered(query: "asa sul", filter: .shops).map(\.slug), ["erotika-asa-sul"])
     }
 
-    func testFeaturedVenueIsSponsoredFirst() {
+    func testFeaturedVenueUsesEditorialSelection() {
         XCTAssertEqual(catalog.featuredVenue?.slug, "fun-haus-club")
     }
 
+    func testSearchResultSourceIsClearlyUnverified() {
+        let venue = catalog.venue(slug: "colorado")
+        XCTAssertEqual(venue?.sourceStatusText, "Busca pública · não verificada")
+        XCTAssertEqual(venue?.sourceActionTitle, "Abrir pesquisa pública ↗")
+    }
+
+    func testOfficialSourceDoesNotImplyRecordVerification() {
+        let venue = catalog.venue(slug: "via-sul-motel-boutique")
+        XCTAssertEqual(venue?.sourceStatusText, "Registro não verificado")
+        XCTAssertEqual(venue?.sourceActionTitle, "Abrir site oficial ↗")
+    }
+
     func testVenueLookupBySlug() {
-        XCTAssertEqual(catalog.venue(slug: "zeus-night-club")?.name, "Zeus Night Club")
+        XCTAssertEqual(catalog.venue(slug: "via-sul-motel-boutique")?.name, "Via Sul Motel Boutique")
         XCTAssertNil(catalog.venue(slug: "nao-existe"))
     }
 
@@ -51,22 +62,21 @@ final class VenueCatalogTests: XCTestCase {
       "version": 1,
       "venues": [
         {
-          "slug": "zeus-night-club",
-          "name": "Zeus Night Club",
-          "region": "Águas Claras",
+          "slug": "via-sul-motel-boutique",
+          "name": "Via Sul Motel Boutique",
+          "region": "Ceilândia",
           "area": "Brasília, DF",
-          "category": "Casa liberal",
+          "category": "Motel e suíte",
           "summary": "Registro editorial.",
-          "coordinates": { "latitude": -15.8398, "longitude": -48.0281 },
-          "logo": "zeus-logo.png",
+          "coordinates": { "latitude": -15.82, "longitude": -48.112 },
           "theme": "red",
           "status": "Informação pública",
           "updatedAt": "11 de setembro de 2026",
-          "sourceLabel": "Pesquisa pública",
-          "sourceUrl": "https://example.com",
-          "newcomerFriendly": true,
+          "sourceLabel": "Site oficial",
+          "sourceUrl": "https://www.viasulmotel.com.br/",
+          "newcomerFriendly": false,
           "gallery": ["night-atmosphere.jpg"],
-          "editorialSignals": ["Informação pública"],
+          "editorialSignals": ["Registro público", "Não verificado"],
           "notes": ["Nota."]
         },
         {
@@ -87,9 +97,7 @@ final class VenueCatalogTests: XCTestCase {
           "gallery": ["night-atmosphere.jpg"],
           "editorialSignals": ["Informação pública"],
           "notes": ["Nota."],
-          "featured": true,
-          "isSponsored": true,
-          "sponsorLabel": "Anúncio"
+          "featured": true
         },
         {
           "slug": "colorado",
@@ -103,7 +111,7 @@ final class VenueCatalogTests: XCTestCase {
           "status": "Informação pública",
           "updatedAt": "11 de setembro de 2026",
           "sourceLabel": "Pesquisa pública",
-          "sourceUrl": "https://example.com",
+          "sourceUrl": "https://www.google.com.br/search?q=Colorado+Motel",
           "newcomerFriendly": false,
           "gallery": ["night-atmosphere.jpg"],
           "editorialSignals": ["Não verificado"],

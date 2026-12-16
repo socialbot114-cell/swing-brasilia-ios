@@ -81,7 +81,7 @@ struct Eyebrow: View {
         Text(text.uppercased())
             .font(.caption2.weight(.bold))
             .tracking(1.6)
-            .foregroundStyle(SwingTheme.Palette.champagne)
+            .foregroundStyle(SwingTheme.Palette.brand)
     }
 }
 

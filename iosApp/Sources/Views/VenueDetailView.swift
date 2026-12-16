@@ -12,6 +12,7 @@ struct VenueDetailView: View {
                 bodyContent
             }
         }
+        .safeAreaPadding(.bottom, 96)
         .background(SwingTheme.Palette.background)
         .navigationTitle(venue.name)
         .navigationBarTitleDisplayMode(.inline)
@@ -24,6 +25,7 @@ struct VenueDetailView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(height: 140)
+                    .accessibilityHidden(true)
             } else {
                 RoundedRectangle(cornerRadius: 20)
                     .fill(SwingTheme.Palette.surfaceMuted)
@@ -38,27 +40,18 @@ struct VenueDetailView: View {
             VStack(spacing: 6) {
                 Text("\(venue.category.rawValue) · \(venue.region)")
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(SwingTheme.Palette.champagne)
+                    .foregroundStyle(SwingTheme.Palette.brand)
                 Text(venue.name)
                     .font(.title2.weight(.bold).leading(.tight))
                     .foregroundStyle(SwingTheme.Palette.textPrimary)
                     .multilineTextAlignment(.center)
                 HStack(spacing: 6) {
-                    Text(venue.status)
+                    Text(venue.sourceStatusText)
                     Text("·")
                     Text("Atualizado em \(venue.updatedAt)")
                 }
                 .font(.caption2)
                 .foregroundStyle(SwingTheme.Palette.textSecondary)
-            }
-            if let sponsor = venue.sponsorLabel {
-                Text(sponsor.uppercased())
-                    .font(.caption2.weight(.bold))
-                    .foregroundStyle(SwingTheme.Palette.brand)
-                    .padding(.vertical, 6)
-                    .padding(.horizontal, 12)
-                    .background(SwingTheme.Palette.brandSoft)
-                    .clipShape(Capsule())
             }
         }
         .padding(.horizontal, 20)
@@ -74,6 +67,7 @@ struct VenueDetailView: View {
                         .scaledToFill()
                         .frame(width: 220, height: 140)
                         .clipShape(RoundedRectangle(cornerRadius: 14))
+                        .accessibilityHidden(true)
                 }
             }
             .padding(.horizontal, 20)
@@ -99,7 +93,7 @@ struct VenueDetailView: View {
                     HStack(alignment: .top, spacing: 10) {
                         Text("0\(index + 1)")
                             .font(.caption.weight(.bold))
-                            .foregroundStyle(SwingTheme.Palette.champagne)
+                            .foregroundStyle(SwingTheme.Palette.brand)
                         Text(note)
                             .font(.subheadline)
                             .foregroundStyle(SwingTheme.Palette.textPrimary)
@@ -114,7 +108,7 @@ struct VenueDetailView: View {
                 Text("FICHA DO LOCAL")
                     .font(.caption2.weight(.bold))
                     .tracking(1.4)
-                    .foregroundStyle(SwingTheme.Palette.champagne)
+                    .foregroundStyle(SwingTheme.Palette.brand)
                 detailRow("Região", "\(venue.region), DF")
                 detailRow("Categoria", venue.category.rawValue)
                 detailRow("Coordenada", "Aproximada por região")
@@ -124,12 +118,19 @@ struct VenueDetailView: View {
             .padding(18)
             .swingCard()
 
+            Text("Ficha informativa. O app não faz reservas, pagamentos, apresentação de pessoas ou combinações de encontros.")
+                .font(.caption)
+                .foregroundStyle(SwingTheme.Palette.textSecondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(16)
+                .swingCard()
+
             Button {
                 if let url = URL(string: venue.sourceUrl) {
                     openURL(url)
                 }
             } label: {
-                Text("Consultar fonte pública ↗")
+                Text(venue.sourceActionTitle)
             }
             .buttonStyle(PrimaryButtonStyle())
 
@@ -148,15 +149,15 @@ struct VenueDetailView: View {
     }
 
     private func detailRow(_ label: String, _ value: String) -> some View {
-        HStack(alignment: .top) {
+        VStack(alignment: .leading, spacing: 4) {
             Text(label)
-                .font(.subheadline)
+                .font(.caption)
                 .foregroundStyle(SwingTheme.Palette.textSecondary)
-                .frame(width: 100, alignment: .leading)
             Text(value)
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(SwingTheme.Palette.textPrimary)
-            Spacer()
+                .fixedSize(horizontal: false, vertical: true)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
