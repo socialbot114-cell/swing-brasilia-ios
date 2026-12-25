@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 
 enum SwingTheme {
-    // Paleta oficial do portal Swing Brasília.
+    // Paleta do Guia Brasília 18+.
     enum Palette {
         static let background = Color(red: 0.988, green: 0.973, blue: 0.957)   // #FCF8F4
         static let surface = Color.white                                          // #FFFFFF
@@ -47,7 +47,7 @@ struct BrandMark: View {
         ZStack {
             Circle()
                 .fill(SwingTheme.Palette.brand)
-            Text("S")
+            Text("G")
                 .font(.system(size: size * 0.56, weight: .bold, design: .serif))
                 .foregroundStyle(SwingTheme.Palette.background)
         }
@@ -62,11 +62,11 @@ struct Brand: View {
             BrandMark(size: 26)
             title
         }
-        .accessibilityLabel("Swing Brasília")
+        .accessibilityLabel("Guia Brasília 18+")
     }
 
     private var title: some View {
-        (Text("SWING ").font(.caption.weight(.semibold)) + Text("BRASÍLIA").font(.caption.weight(.heavy)))
+        (Text("GUIA ").font(.caption.weight(.semibold)) + Text("BRASÍLIA").font(.caption.weight(.heavy)))
             .tracking(1.2)
             .foregroundStyle(SwingTheme.Palette.textPrimary)
     }

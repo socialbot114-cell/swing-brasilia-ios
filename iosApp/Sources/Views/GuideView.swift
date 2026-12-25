@@ -106,9 +106,9 @@ struct GuideView: View {
             .buttonStyle(PrimaryButtonStyle())
 
             NavigationLink {
-                RulesView()
+                AboutView()
             } label: {
-                Text("Ler as regras da comunidade")
+                Text("Como o guia funciona")
             }
             .buttonStyle(SecondaryButtonStyle())
         }

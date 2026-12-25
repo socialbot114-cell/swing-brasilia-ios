@@ -5,7 +5,7 @@
 <key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleIconName</key><string>AppIcon</string>
-<key>CFBundleDisplayName</key><string>Swing Brasília</string>
+<key>CFBundleDisplayName</key><string>Guia Brasília 18+</string>
 <key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
 <key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
 <key>UILaunchScreen</key><dict><key>UIColorName</key><string>LaunchBackground</string></dict>

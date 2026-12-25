@@ -16,8 +16,8 @@ struct RootView: View {
             GuideView()
                 .tabItem { Label("Guia", systemImage: "book.closed.fill") }
                 .tag(2)
-            RulesView()
-                .tabItem { Label("Regras", systemImage: "checkmark.shield.fill") }
+            AboutView()
+                .tabItem { Label("Sobre", systemImage: "info.circle.fill") }
                 .tag(3)
         }
         .tint(SwingTheme.Palette.brand)

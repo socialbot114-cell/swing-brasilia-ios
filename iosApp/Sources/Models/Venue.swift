@@ -3,7 +3,6 @@ import Foundation
 enum VenueCategory: String, Codable, CaseIterable, Hashable {
     case casa = "Casa liberal"
     case motel = "Motel e suíte"
-    case sexShop = "Sex shop e boutique"
 
     var label: String { rawValue }
 }

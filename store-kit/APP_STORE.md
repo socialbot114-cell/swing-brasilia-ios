@@ -1,68 +1,76 @@
 # Kit de Submissão — App Store Connect
 
-App: **Swing Brasília**
+App: **Guia Brasília 18+** (antes "Swing Brasília")
 
-Use este arquivo para preencher o App Store Connect. As capturas atuais em `store-kit/screenshots/` pertencem à versão anterior e precisam ser substituídas pelo artifact do novo build.
+Versão 1.0, build 3 (a versão com os builds anteriores foi rejeitada em 1.1.4, 2.3.6 e 4.3.0). Use este arquivo para preencher o App Store Connect. As capturas devem vir do artifact do build atual (workflow `iOS Screenshots`); não reutilize as da versão anterior.
+
+## O que mudou desde a rejeição
+
+| Motivo | Alteração no app / metadados |
+|---|---|
+| 1.1.4 Conteúdo questionável | Imagem de capa com pessoas e roupas sensuais trocada por uma cena de lounge sem pessoas. Nome, textos e ícone sem a palavra "swing". Removidos "comunidade", o link do grupo de WhatsApp e a categoria de sex shops (11 fichas). |
+| 2.3.6 Metadados precisos | Capturas regeradas do build atual (antes mostravam abas "Comunidade" e "Tecnologia" que não existem). Descrição, palavras-chave e notas descrevem só o que o app faz. |
+| 4.3.0 Spam | Conteúdo próprio: guia de consentimento e privacidade, checklist offline e fichas com fonte. Sem links para grupos externos. |
 
 ## Informações do App
 
-- Nome: `Swing Brasília`
+- Nome: `Guia Brasília 18+`
 - Subtítulo: `Guia local 18+ de Brasília`
 - Categoria principal: `Lifestyle`
 - Categoria secundária: `Reference`
 - Preço: `Gratuito`
-- Bundle ID: `br.com.swingbrasilia.fun`
+- Bundle ID: `br.com.swingbrasilia.fun` (identificador interno; não aparece para o usuário)
 - Apple ID: `6813728967`
-- SKU: `swing-brasilia-casais`
+- SKU: `swing-brasilia-casais` (interno)
 - Copyright: `2026 <CONFERIR titular>`
 - Público: `Adultos (18+)`
 
 ## Texto promocional
 
-Guia editorial offline de Brasília, com checklist privado sobre consentimento e privacidade.
+Guia editorial offline de Brasília para adultos, com fontes à vista e um checklist privado sobre consentimento e privacidade.
 
 ## Descrição
 
-Swing Brasília é um guia editorial offline de Brasília para adultos.
+Guia Brasília 18+ é um guia editorial e offline de Brasília para adultos.
 
-O app reúne um diretório local de estabelecimentos e conteúdos sobre consentimento, privacidade e consulta responsável às informações públicas.
+O app reúne um diretório de estabelecimentos para o público adulto, como motéis, suítes e casas noturnas, e conteúdos sobre consentimento, privacidade e consulta responsável a informações públicas.
 
 Recursos:
 
 - Diretório offline com busca e filtros por categoria.
-- Ficha informativa com região, estado editorial e fonte consultada.
-- Guia offline sobre consentimento e privacidade, com checklist pessoal opcional armazenado apenas no dispositivo.
-- Regras do canal informativo externo, com aceite antes de abrir o WhatsApp.
+- Ficha informativa com região, estado editorial e a fonte consultada (site ou perfil oficial).
+- Guia offline sobre consentimento e privacidade.
+- Checklist opcional de consulta segura, salvo apenas no seu aparelho.
 
-O app não oferece perfis, busca de pessoas, matching, reservas, pagamentos ou intermediação de encontros ou companhia. A seleção editorial não é paga. O age gate confirma que o usuário tem 18 anos ou mais. Não há conteúdo explícito, conta, anúncios pagos, analytics ou transmissão de dados pessoais. As marcações do checklist e a confirmação de idade ficam somente no aparelho. O diretório e os conteúdos funcionam offline; links externos exigem conexão.
+O app não oferece perfis, busca de pessoas, mensagens, grupos, reservas, pagamentos nem intermediação de encontros ou companhia. A seleção é editorial e não é paga. Não há conteúdo explícito, conta, anúncios, analytics ou envio de dados pessoais. A confirmação de idade e as marcações do checklist ficam somente no aparelho. Links externos abrem fontes públicas e exigem conexão.
 
 ## Palavras-chave
 
-brasilia,guia,locais,consentimento,privacidade,editorial,adulto,cultura,referencia
+brasilia,guia,locais,motel,suites,consentimento,privacidade,editorial,adulto,referencia
 
 ## Novidades desta versão
 
-Guia editorial reorganizado para apresentar com clareza o diretório, o conteúdo de consentimento e as regras do canal informativo.
+Versão revisada do guia editorial.
 
-- Diretório offline com busca e filtros por categoria.
-- Confirmação de idade 18+ na primeira abertura.
+- Novo nome e identidade visual.
+- Diretório offline com busca e filtros.
 - Guia de consentimento e privacidade.
-- Checklist opcional de consulta segura, salvo localmente.
-- Regras claras para o canal informativo externo.
+- Checklist de consulta segura salvo localmente.
+- Aba "Sobre" com os princípios editoriais e contato.
 
 ## URLs
 
-- Suporte: `https://swingbrasilia.fun`
-- Marketing: `https://swingbrasilia.fun`
-- Política de privacidade: `https://swingbrasilia.fun/privacidade` *(a URL retorna 404; publicar antes de reenviar)*
+- Suporte: `https://www.swingbrasilia.fun`
+- Marketing: `https://www.swingbrasilia.fun`
+- Política de privacidade: `https://www.swingbrasilia.fun/privacidade` *(retorna 404 até hoje; publicar `docs/PRIVACY_POLICY.md` antes de reenviar)*
 
 ## Privacidade
 
-Selecione `Data Not Collected` se isso continuar correspondendo ao build. O age gate e as marcações do checklist são armazenados localmente e podem ser limpos pelo usuário. O app não inclui conta, analytics, publicidade ou backend. O diretório funciona offline; abrir fontes, e-mail ou WhatsApp transfere o usuário para serviços externos, que têm suas próprias práticas de privacidade.
+Selecione `Data Not Collected`. O app não tem conta, analytics, publicidade ou backend. A confirmação de idade e as marcações do checklist ficam no aparelho e podem ser apagadas pelo usuário. Abrir fontes ou e-mail leva o usuário a serviços externos.
 
 ## Classificação etária
 
-Na classificação etária, selecione `Frequent` para `Mature or Suggestive Themes` e use `Override to a Higher Age Rating` para definir `18+`, conforme solicitado pela App Review. O age gate no app não substitui a classificação do App Store Connect.
+Em `Mature or Suggestive Themes`, selecione `Frequent` e use `Override to a Higher Age Rating` para definir `18+`. O age gate do app não substitui a classificação do App Store Connect.
 
 ## Conformidade de exportação
 
@@ -70,48 +78,57 @@ Declare que o app não usa criptografia além da padrão do sistema (`ITSAppUses
 
 ## Direitos de conteúdo
 
-O app usa fotografias editoriais portadas do portal `swingbrasilia.fun`. Os créditos (autor Richard Dantas, contato socialbot114@gmail.com, uso autorizado) estão registrados em `docs/content/image-credits.json`.
+As imagens estão listadas, com autoria e autorização, em `docs/content/image-credits.json`.
 
 ## ⚠️ Pendências antes de reenviar
 
-- A validação local do conteúdo passa; as fontes das 22 fichas usam sites ou perfis oficiais consultados. Confirme que continuam correspondendo ao estabelecimento e à região exibida.
-- Eros Shop e Loulyta Boutique Sensual foram retiradas por falta de fonte oficial confirmada. Zeus Night Club foi retirado porque a página oficial vinculada promove uma comunidade paga de interação entre usuários.
-- A página de marketing pública ainda usa “conexões” e informa dois registros no diretório. Alinhe o texto e o total aos 22 locais do app antes do reenvio.
-- A política ainda não está publicada: `https://swingbrasilia.fun/privacidade` retorna 404. Publique `docs/PRIVACY_POLICY.md` nesse endereço.
-- Atualize a classificação no App Store Connect para `Frequent` em temas maduros e override para 18+.
-- Substitua as screenshots antigas pelo artifact do build 2 e revise-as no iPhone e no iPad Air 11.
-- Confirme o titular do copyright antes de enviar.
+- Publicar `docs/PRIVACY_POLICY.md` em `https://www.swingbrasilia.fun/privacidade` e confirmar acesso público em HTTPS.
+- Alterar o **nome do app** para `Guia Brasília 18+` e conferir subtítulo, descrição e palavras-chave acima no App Store Connect.
+- Atualizar a classificação etária (`Frequent` + override 18+).
+- Substituir **todas** as capturas pelas do build atual e remover as antigas.
+- Selecionar o build 3 (ou o mais recente `VALID`) na versão 1.0.
+- A página pública `swingbrasilia.fun` ainda usa a identidade antiga ("Swing", "conexões", 2 registros). Revisores abrem essa URL; alinhe o texto (ver `docs/MARKETING_SITE_ALIGNMENT.md`).
+- Confirmar o titular do copyright.
 
 ## Notas de revisão
 
 Olá,
 
-O Swing Brasília é um guia editorial offline de Brasília. Não há perfis, busca de pessoas, matching, reservas ou pagamentos no app. A seleção dos locais é editorial e sem contrapartida financeira. O link externo do WhatsApp destina-se a informações e regras gerais; não é uma ferramenta de apresentação de pessoas. O app não oferece companhia remunerada.
+O Guia Brasília 18+ (antes "Swing Brasília") é um guia editorial e offline de Brasília para adultos. Não há perfis, busca de pessoas, mensagens, grupos, reservas, pagamentos ou conteúdo gerado por usuários. A seleção dos locais é editorial e sem contrapartida financeira.
+
+Alterações desde a revisão anterior: removemos a categoria de sex shops, o link do grupo de WhatsApp e a seção de comunidade; trocamos a imagem de capa por uma cena sem pessoas; renomeamos o app; e as capturas de tela agora correspondem ao build enviado.
 
 Para testar:
 
 1. Abra o app e confirme a idade (18+).
-2. Navegue pela aba Início.
-3. Abra a aba Explorar e toque em um local para ver a ficha e a fonte consultada.
-4. Use a busca e os filtros (Casas, Motéis, Sex shops, Iniciantes).
-5. Abra a aba Guia, use o checklist opcional e limpe as marcações locais.
-6. Abra Regras, marque as duas confirmações e, se desejar, abra o grupo informativo no WhatsApp.
+2. Em `Início`, veja a apresentação do guia.
+3. Em `Explorar`, use a busca e os filtros (Casas, Motéis, Iniciantes) e toque em um local para ver a ficha e a fonte consultada.
+4. Em `Guia`, leia o conteúdo sobre consentimento e abra o checklist opcional (use `Limpar marcações` para apagar).
+5. Em `Sobre`, veja os princípios editoriais e o contato.
 
-Não é necessário criar conta ou conceder permissões. Diretório e guia funcionam offline. Não há compras, anúncios pagos, tracking, perfis ou conteúdo gerado por usuários. Links externos abrem fontes públicas, e-mail ou o grupo informativo no WhatsApp.
+Não é necessário criar conta nem conceder permissões. Tudo funciona offline; links externos abrem fontes públicas ou o e-mail.
 
 Obrigado.
 
-## Screenshots
+## Resposta ao Resolution Center (colar ao reenviar)
 
-Pasta: `store-kit/screenshots/iphone/`. As imagens atualmente nessa pasta são da versão anterior e devem ser substituídas pelo artifact do novo build; não as envie novamente. O workflow gera o slot iPhone de 6,5" em 1242×2688 px.
+Obrigado pela análise. Segue o que foi corrigido neste envio:
+
+- **1.1.4:** removemos a categoria de sex shops, o link do grupo externo e a seção de comunidade; substituímos a imagem de capa por uma cena sem pessoas; renomeamos o app. O app não contém conteúdo explícito e tem classificação etária 18+.
+- **2.3.6:** capturas de tela, nome, descrição e palavras-chave foram atualizados para refletir exatamente o app enviado.
+- **4.3.0:** o app é um guia editorial com conteúdo próprio (guia de consentimento e privacidade, checklist offline e fichas com fonte consultada). Não é uma variação de outro app nosso. *(Confirme que este é o único app seu com este conteúdo antes de enviar esta frase.)*
+
+## Capturas de tela
+
+Pasta: `store-kit/screenshots/iphone/`. O workflow `iOS Screenshots` gera o slot de 6,5" em 1242×2688 px.
 
 Ordem recomendada:
 
-1. Início (proposta editorial completa).
+1. Início (apresentação do guia).
 2. Explorar (busca e filtros).
-3. Ficha de local (fonte e status editorial).
-4. Guia offline (consentimento e privacidade).
-5. Checklist privado, sem conta ou compartilhamento.
-6. Regras (finalidade informativa do canal externo).
+3. Ficha de local (fonte e estado editorial).
+4. Guia (consentimento e privacidade).
+5. Checklist privado, sem conta.
+6. Sobre (princípios editoriais).
 
-O age gate é mantido como captura de QA, não como primeira imagem da loja.
+O age gate fica fora da primeira posição.

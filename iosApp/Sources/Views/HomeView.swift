@@ -7,7 +7,7 @@ struct HomeView: View {
         "Quero começar pelo guia",
         "Quero entender consentimento",
         "Quero consultar os locais",
-        "Quero ler as regras"
+        "Quero saber como o guia funciona"
     ]
 
     var body: some View {
@@ -32,7 +32,7 @@ struct HomeView: View {
     private var hero: some View {
         GeometryReader { geometry in
             ZStack(alignment: .bottomLeading) {
-                SwingImage.view("hero.png")
+                SwingImage.view("lounge.png")
                     .resizable()
                     .scaledToFill()
                     .frame(width: geometry.size.width, height: 560)
@@ -106,7 +106,7 @@ struct HomeView: View {
                         if index == 2 {
                             DirectoryView()
                         } else if index == 3 {
-                            RulesView()
+                            AboutView()
                         } else {
                             GuideView()
                         }

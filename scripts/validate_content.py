@@ -14,7 +14,7 @@ INFOPLIST_PATH = ROOT / "iosApp/Info.plist"
 PRIVACY_PATH = ROOT / "iosApp/Resources/PrivacyInfo.xcprivacy"
 CREDITS_PATH = ROOT / "docs/content/image-credits.json"
 
-CATEGORIES = {"Casa liberal", "Motel e suíte", "Sex shop e boutique"}
+CATEGORIES = {"Casa liberal", "Motel e suíte"}
 THEMES = {"red", "ivory"}
 SLUG_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
@@ -27,8 +27,6 @@ OPTIONAL_FIELDS = {"logo", "featured"}
 OFFICIAL_SOURCE_LABELS = {"Site oficial", "Instagram oficial"}
 INSTAGRAM_HOSTS = {"instagram.com", "www.instagram.com"}
 APPROVED_SOURCE_HOSTS = {
-    "afrodithsexshop.com.br",
-    "amordeluxo.com.br",
     "fantasydf.com.br",
     "funhaus.com.br",
     "insidesuites.com.br",
@@ -37,9 +35,7 @@ APPROVED_SOURCE_HOSTS = {
     "www.a2suites.com.br",
     "www.blissmoteldf.com.br",
     "www.dropsbrasilia.com.br",
-    "www.erotikasexshop.com.br",
     "www.instagram.com",
-    "www.magiadoamor.com.br",
     "www.motelcolorado.com.br",
     "www.motelparkway.com.br",
     "www.viasulmotel.com.br",
@@ -176,8 +172,7 @@ def main():
 
     houses = sum(1 for v in venues if v["category"] == "Casa liberal")
     motels = sum(1 for v in venues if v["category"] == "Motel e suíte")
-    shops = sum(1 for v in venues if v["category"] == "Sex shop e boutique")
-    print(f"Conteúdo válido: {len(venues)} locais ({houses} casas, {motels} motéis, {shops} sex shops), {len(image_files)} imagens")
+    print(f"Conteúdo válido: {len(venues)} locais ({houses} casas, {motels} motéis), {len(image_files)} imagens")
     print("Todos os checks passaram.")
 
 

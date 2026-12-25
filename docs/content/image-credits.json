@@ -6,15 +6,6 @@
   "note": "Uso autorizado pelo titular Richard Dantas. Contato: socialbot114@gmail.com.",
   "items": [
     {
-      "id": "hero",
-      "file": "iosApp/Resources/Images/hero.png",
-      "name": "Hero — trio adulto em lounge com Brasília ao fundo",
-      "author": "Richard Dantas",
-      "source": "swingbrasilia.fun (public/hero.png)",
-      "license": "Uso autorizado pelo titular; contato: socialbot114@gmail.com",
-      "reviewStatus": "approved"
-    },
-    {
       "id": "lounge",
       "file": "iosApp/Resources/Images/lounge.png",
       "name": "Lounge com sofás curvos",

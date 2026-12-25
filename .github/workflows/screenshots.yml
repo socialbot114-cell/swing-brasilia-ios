@@ -84,7 +84,7 @@ jobs:
           shoot "03-ficha" SIMCTL_CHILD_SWING_SKIP_AGE=1 SIMCTL_CHILD_SWING_TAB=1 SIMCTL_CHILD_SWING_VENUE=fun-haus-club
           shoot "04-guia" SIMCTL_CHILD_SWING_SKIP_AGE=1 SIMCTL_CHILD_SWING_TAB=2
           shoot "05-checklist" SIMCTL_CHILD_SWING_SKIP_AGE=1 SIMCTL_CHILD_SWING_TAB=2 SIMCTL_CHILD_SWING_CHECKLIST=1
-          shoot "06-regras" SIMCTL_CHILD_SWING_SKIP_AGE=1 SIMCTL_CHILD_SWING_TAB=3
+          shoot "06-sobre" SIMCTL_CHILD_SWING_SKIP_AGE=1 SIMCTL_CHILD_SWING_TAB=3
           # The hosted runner currently has no 6.5-inch simulator. Convert to Apple's
           # exact iPhone XS Max/11 Pro Max screenshot dimensions for App Store Connect.
           for image in "$RUNNER_TEMP"/screenshots/*.png; do

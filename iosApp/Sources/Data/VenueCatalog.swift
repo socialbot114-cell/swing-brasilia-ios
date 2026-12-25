@@ -10,7 +10,6 @@ enum VenueFilter: String, CaseIterable, Identifiable {
     case all = "Todos"
     case houses = "Casas"
     case motels = "Motéis"
-    case shops = "Sex shops"
     case newcomers = "Iniciantes"
 
     var id: String { rawValue }
@@ -49,8 +48,6 @@ final class VenueCatalog: ObservableObject {
                 return venue.category == .casa
             case .motels:
                 return venue.category == .motel
-            case .shops:
-                return venue.category == .sexShop
             case .newcomers:
                 return venue.newcomerFriendly
             }

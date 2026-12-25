@@ -15,7 +15,7 @@ final class VenueCatalogTests: XCTestCase {
         if venues.isEmpty {
             throw XCTSkip("Catálogo empacotado indisponível neste contexto de teste")
         }
-        XCTAssertEqual(venues.count, 22)
+        XCTAssertEqual(venues.count, 11)
         XCTAssertTrue(venues.contains { $0.slug == "fun-haus-club" })
     }
 
@@ -27,13 +27,12 @@ final class VenueCatalogTests: XCTestCase {
     func testFilterByCategory() {
         XCTAssertEqual(catalog.filtered(query: "", filter: .houses).map(\.slug), ["fun-haus-club"])
         XCTAssertEqual(catalog.filtered(query: "", filter: .motels).map(\.slug), ["colorado", "via-sul-motel-boutique"])
-        XCTAssertEqual(catalog.filtered(query: "", filter: .shops).map(\.slug), ["erotika-asa-sul"])
         XCTAssertEqual(catalog.filtered(query: "", filter: .newcomers).map(\.slug), ["fun-haus-club"])
     }
 
     func testFilterByQueryIsCaseInsensitive() {
         XCTAssertEqual(catalog.filtered(query: "VIA SUL", filter: .all).map(\.slug), ["via-sul-motel-boutique"])
-        XCTAssertEqual(catalog.filtered(query: "asa sul", filter: .shops).map(\.slug), ["erotika-asa-sul"])
+        XCTAssertEqual(catalog.filtered(query: "SOBRADINHO", filter: .all).map(\.slug), ["colorado"])
     }
 
     func testFeaturedVenueUsesEditorialSelection() {
@@ -112,24 +111,6 @@ final class VenueCatalogTests: XCTestCase {
           "updatedAt": "11 de setembro de 2026",
           "sourceLabel": "Pesquisa pública",
           "sourceUrl": "https://www.google.com.br/search?q=Colorado+Motel",
-          "newcomerFriendly": false,
-          "gallery": ["night-atmosphere.jpg"],
-          "editorialSignals": ["Não verificado"],
-          "notes": ["Nota."]
-        },
-        {
-          "slug": "erotika-asa-sul",
-          "name": "Erotika Sex Shop Asa Sul",
-          "region": "Asa Sul",
-          "area": "Brasília, DF",
-          "category": "Sex shop e boutique",
-          "summary": "Registro público.",
-          "coordinates": { "latitude": -15.81, "longitude": -47.91 },
-          "theme": "red",
-          "status": "Informação pública",
-          "updatedAt": "11 de setembro de 2026",
-          "sourceLabel": "Pesquisa pública",
-          "sourceUrl": "https://example.com",
           "newcomerFriendly": false,
           "gallery": ["night-atmosphere.jpg"],
           "editorialSignals": ["Não verificado"],
