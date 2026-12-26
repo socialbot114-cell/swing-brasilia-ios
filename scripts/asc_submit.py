@@ -55,6 +55,13 @@ else:
     print("OK    submissão criada")
 
 items = call("GET", f"/v1/reviewSubmissions/{sid}/items")["data"]
+for it in items:
+    a = it["attributes"]
+    print(f"      item: state={a.get('state')} resolved={a.get('resolved')} removed={a.get('removed')}")
+    if open_sub and a.get("resolved") is False:
+        call("PATCH", f"/v1/reviewSubmissionItems/{it['id']}", {"data": {
+            "type": "reviewSubmissionItems", "id": it["id"], "attributes": {"resolved": True}}})
+        print("OK    item marcado como resolvido")
 if not items:
     call("POST", "/v1/reviewSubmissionItems", {"data": {
         "type": "reviewSubmissionItems",
