@@ -99,7 +99,9 @@ def _():
 def _():
     call("PATCH", f"/v1/ageRatingDeclarations/{app_info}", {"data": {
         "type": "ageRatingDeclarations", "id": app_info, "attributes": {
-            "matureOrSuggestiveThemes": "FREQUENT_OR_INTENSE", "ageRatingOverrideV2": "EIGHTEEN_PLUS"}}})
+            "matureOrSuggestiveThemes": "FREQUENT_OR_INTENSE", "ageRatingOverrideV2": "EIGHTEEN_PLUS",
+            "socialMedia": False, "sharedLocation": False, "datingAndRelationships": False,
+            "socialMediaAgeRestricted": False}}})
 
 
 @step("Build selecionado")
