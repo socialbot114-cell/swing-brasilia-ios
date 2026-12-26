@@ -58,6 +58,6 @@ for v in vers["data"]:
             show(f"screenshotSet {s['attributes']['screenshotDisplayType']} ({s['id']})",
                  [{"id": x["id"], "file": x["attributes"]["fileName"], "state": x["attributes"]["assetDeliveryState"]["state"]} for x in shots["data"]])
     rd = get(f"/v1/appStoreVersions/{vid}/appStoreReviewDetail")
-    show("reviewDetail", rd and rd["data"])
+    show("reviewDetail (sem dados de contato)", rd and {"id": rd["data"]["id"], "notes": (rd["data"]["attributes"].get("notes") or "")[:80]})
     b = get(f"/v1/appStoreVersions/{vid}/build")
     show("selected build", b and b["data"] and b["data"]["attributes"].get("version"))
