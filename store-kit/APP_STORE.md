@@ -62,7 +62,7 @@ Versão revisada do guia editorial.
 
 - Suporte: `https://www.swingbrasilia.fun`
 - Marketing: `https://www.swingbrasilia.fun`
-- Política de privacidade: `https://www.swingbrasilia.fun/privacidade` *(retorna 404 até hoje; publicar `docs/PRIVACY_POLICY.md` antes de reenviar)*
+- Política de privacidade: `https://socialbot114-cell.github.io/swing-brasilia-ios/` *(publicada via GitHub Pages a partir de `site-privacidade/index.html`; atualizar o texto em `docs/PRIVACY_POLICY.md` e regenerar a página quando mudar)*
 
 ## Privacidade
 
@@ -82,7 +82,7 @@ As imagens estão listadas, com autoria e autorização, em `docs/content/image-
 
 ## ⚠️ Pendências antes de reenviar
 
-- Publicar `docs/PRIVACY_POLICY.md` em `https://www.swingbrasilia.fun/privacidade` e confirmar acesso público em HTTPS.
+- Informar no App Store Connect a URL da política: `https://socialbot114-cell.github.io/swing-brasilia-ios/` (já publicada e respondendo 200 em HTTPS).
 - Alterar o **nome do app** para `Guia Brasília 18+` e conferir subtítulo, descrição e palavras-chave acima no App Store Connect.
 - Atualizar a classificação etária (`Frequent` + override 18+).
 - Substituir **todas** as capturas pelas do build atual e remover as antigas.
