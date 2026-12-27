@@ -24,7 +24,7 @@ while url and not target:
 if not target:
     sys.exit("CHN não encontrada")
 print("CHN antes:", target["attributes"])
-r = requests.patch(f"{BASE}/v2/territoryAvailabilities/{target['id']}", headers={**H(), "Content-Type": "application/json"},
+r = requests.patch(f"{BASE}/v1/territoryAvailabilities/{target['id']}", headers={**H(), "Content-Type": "application/json"},
                    json={"data": {"type": "territoryAvailabilities", "id": target["id"], "attributes": {"available": False}}}, timeout=30)
 if r.status_code >= 300:
     sys.exit(f"PATCH falhou: HTTP {r.status_code} {r.text[:800]}")
